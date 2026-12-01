@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.protocol==="http:"&&!/^(localhost|127\.)/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
+<title>미드나잇 코드 생성기 · 사이버펑크 집중 음악</title>
+<meta name="description" content="설치 없이 브라우저에서 끝없이 흐르는 사이버펑크·다크 신스웨이브 집중 음악. 100% 코드로 만든 소리, 무료.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jasonkingdom.com/midnight/"><meta property="og:title" content="미드나잇 코드 생성기 · 사이버펑크 집중 음악 (무료)"><meta property="og:description" content="AI 작곡기 없이 100% 코드로 만드는 끝없는 코딩·공부·작업 음악. 분위기와 빠르기를 바꾸고 녹음해서 받을 수 있습니다."><meta property="og:image" content="https://jasonkingdom.com/midnight/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07060f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#07060f;--c1:#16f2ff;--c2:#ff2bd6;--c3:#f3d58a;--tx:#e9ecff;--mu:#8e93b8;--card:rgba(20,18,44,.82);--line:#2b2a5c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a1040 0%,#07060f 60%) fixed;color:var(--tx);font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+header{text-align:center;padding:22px 14px 6px}h1{margin:0;font-family:Consolas,monospace;letter-spacing:3px;font-size:28px;color:var(--c1);text-shadow:0 0 12px var(--c1)}
+header p{margin:6px 0 0;color:var(--mu);font-size:14px}
+main{max-width:860px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 0 24px rgba(22,242,255,.06)}
+canvas{width:100%;height:170px;display:block;border-radius:12px;background:#05040c}
+.big{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+button{font-size:17px;border-radius:12px;padding:12px 18px;border:1px solid var(--c1);background:transparent;color:var(--c1);cursor:pointer;font-weight:bold}
+button.on{background:var(--c1);color:#05040c;box-shadow:0 0 16px var(--c1)}button.pink{border-color:var(--c2);color:var(--c2)}button.pink.on{background:var(--c2);color:#fff;box-shadow:0 0 16px var(--c2)}
+#play{font-size:22px;padding:14px 34px}
+h2{margin:0 0 10px;font-size:18px;color:var(--c3)}label{font-size:14px;color:var(--mu)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+select,input[type=range]{width:100%}select{background:#0d0b20;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:15px}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.layer{border:1px solid var(--line);border-radius:12px;padding:8px 10px}.layer b{font-size:15px}.layer .note{font-size:12px;color:var(--mu)}
+.note{font-size:13px;color:var(--mu)}pre{background:#05040c;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;font-size:12px;color:#9ff7ff;max-height:260px}
+.stat{font-family:Consolas,monospace;color:var(--c2);text-align:center;margin-top:8px;font-size:14px}
+a{color:var(--c1)}
+</style></head><body>
+<header><h1>MIDNIGHT CODE</h1><p>미드나잇 코드 생성기 · 100% 코드로 만드는 사이버펑크 집중 음악 · 무료</p></header>
+<main>
+<div class="card"><canvas id="viz" width="1600" height="340"></canvas>
+<div class="big"><button id="play">▶ 재생</button><button id="rec" class="pink">● 녹음</button><button id="share">공유</button></div>
+<div class="stat" id="stat">준비됨 · 재생을 누르세요 (휴대폰은 무음 모드를 꺼 주세요)</div></div>
+<div class="card"><h2>분위기</h2><div class="big" id="moods"></div>
+<div class="row" style="margin-top:12px">
+<div><label>빠르기 <span id="bpmv"></span> BPM</label><input id="bpm" type="range" min="60" max="120" value="88"></div>
+<div><label>음 높이(조)</label><select id="key"><option value="0">A 단조 (기본)</option><option value="5">D 단조</option><option value="7">E 단조</option><option value="-3">F# 단조</option><option value="3">C 단조</option></select></div>
+<div><label>밝기(필터)</label><input id="bright" type="range" min="0" max="100" value="45"></div>
+<div><label>끝나는 시간</label><select id="timer"><option value="0">끝없이</option><option value="30">30분</option><option value="60">1시간</option><option value="180">3시간</option></select></div>
+</div></div>
+<div class="card"><h2>사이버펑크 5겹 레시피</h2><div class="layers" id="layers"></div>
+<p class="note">겹을 하나씩 켜고 끄면서 들어 보세요. 8마디마다 아르페지오가, 16마디마다 화음 흐름이 조금씩 바뀌어 오래 들어도 덜 지루합니다.</p></div>
+<div class="card"><h2>코드 보기 (이 앱의 핵심)</h2><pre id="code"></pre>
+<h2 style="margin-top:14px">초급: 스트루델에 붙여 넣기</h2><p class="note"><a href="https://strudel.cc" target="_blank" rel="noopener">strudel.cc</a>를 열고 아래 코드를 붙여 넣은 뒤 Ctrl+Enter(휴대폰은 ▶)를 누르면 바로 연주됩니다.</p><pre id="strudel"></pre><div class="big"><button id="copyS">스트루델 코드 복사</button></div></div>
+<div class="card note">소리는 샘플이나 AI 작곡기 없이 브라우저의 소리 함수(Web Audio)로 그 자리에서 만들어집니다. 녹음 파일은 webm 형식으로 받아집니다. 만든 곳: JASON KINGDOM · 좌충우돌 할배의 AI 생존기 「공부합시다」. <a href="https://jasonkingdom.com/manse/">무료 만세력 앱도 보기</a></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const LAYERS=[['bass','① 베이스','16분음표 톱니파',0.9],['pad','② 패드','어두운 화음 구름',0.8],['arp','③ 아르페지오','네온 반짝이',0.7],['drum','④ 드럼','잔잔한 킥·박수·하이햇',0.75],['rain','⑤ 빗소리','빗소리·레코드 잡음',0.6]];
+const MOODS={'딥 포커스':{bpm:80,on:{bass:1,pad:1,arp:1,drum:0,rain:1},bright:35,half:true},'네온 해커':{bpm:100,on:{bass:1,pad:1,arp:1,drum:1,rain:0},bright:60,half:false},'다크 앰비언트':{bpm:70,on:{bass:0,pad:1,arp:0,drum:0,rain:1},bright:25,half:true},'늦은 밤 코딩':{bpm:88,on:{bass:1,pad:1,arp:1,drum:1,rain:1},bright:45,half:true}};
+const ON={bass:1,pad:1,arp:1,drum:1,rain:1},VOL={};let HALF=true,mood='늦은 밤 코딩';
+const PROG=[[[0,'m'],[-4,''],[3,''],[-2,'']],[[0,'m'],[5,'m'],[-4,''],[-5,'']],[[0,'m'],[-4,''],[-9,'m'],[-2,'']]];
+let ctx,master,filt,comp,rev,del,ana,dest,noiseBuf,rainSrc,rainGain,crackleT,step=0,nextT=0,timerId,playing=false,startAt=0,rec,chunks=[];const busG={};
+function mtof(m){return 440*Math.pow(2,(m-69)/12);}
+function chordNotes(root,q){return [root,root+(q==='m'?3:4),root+7];}
+function mkNoise(){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+0.02*w)/1.02;d[i]=l*3.5+w*0.15;}return b;}
+function mkImpulse(sec){const n=ctx.sampleRate*sec,b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);}return b;}
+function init(){ctx=new (window.AudioContext||window.webkitAudioContext)();
+ comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;
+ filt=ctx.createBiquadFilter();filt.type='lowpass';filt.Q.value=0.7;master=ctx.createGain();master.gain.value=0.0001;
+ rev=ctx.createConvolver();rev.buffer=mkImpulse(3.2);const revG=ctx.createGain();revG.gain.value=0.35;rev.connect(revG).connect(filt);
+ del=ctx.createDelay(2);const fb=ctx.createGain();fb.gain.value=0.38;const dlp=ctx.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=2200;del.connect(dlp).connect(fb).connect(del);const delG=ctx.createGain();delG.gain.value=0.3;dlp.connect(delG).connect(filt);
+ for(const [k] of LAYERS){busG[k]=ctx.createGain();busG[k].gain.value=VOL[k];busG[k].connect(filt);}
+ filt.connect(master);master.connect(comp);ana=ctx.createAnalyser();ana.fftSize=2048;comp.connect(ana);ana.connect(ctx.destination);
+ dest=ctx.createMediaStreamDestination();comp.connect(dest);noiseBuf=mkNoise();setBright();}
+function env(g,t,a,peak,d,s,r,len){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setTargetAtTime(peak*s,t+a,d);g.gain.setTargetAtTime(0.0001,t+len,r);}
+function voice(type,freq,t,len,bus,o){const os=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();os.type=type;os.frequency.value=freq;if(o.det)os.detune.value=o.det;f.type='lowpass';f.frequency.setValueAtTime(o.cut,t);if(o.fenv){f.frequency.linearRampToValueAtTime(o.cut*o.fenv,t+0.01);f.frequency.setTargetAtTime(o.cut,t+0.01,o.fdec||0.08);}f.Q.value=o.q||1;os.connect(f).connect(g).connect(bus);if(o.rev){const s=ctx.createGain();s.gain.value=o.rev;g.connect(s);s.connect(rev);}if(o.dly){const s=ctx.createGain();s.gain.value=o.dly;g.connect(s);s.connect(del);}env(g,t,o.a||0.005,o.peak,o.d||0.1,o.s??0.5,o.r||0.1,len);os.start(t);os.stop(t+len+(o.r||0.1)*6+0.1);}
+function kick(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+0.12);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.45);o.connect(g).connect(busG.drum);o.start(t);o.stop(t+0.5);
+ for(const k of ['bass','pad']){const p=busG[k].gain;p.cancelScheduledValues(t);p.setValueAtTime(VOL[k]*0.45,t);p.linearRampToValueAtTime(VOL[k],t+0.28);}}
+function noiseHit(t,type,freq,peak,dec,bus,revAmt){const s=ctx.createBufferSource();s.buffer=noiseBuf;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=0.8;const g=ctx.createGain();g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(0.001,t+dec);s.connect(f).connect(g).connect(bus);if(revAmt){const r=ctx.createGain();r.gain.value=revAmt;g.connect(r).connect(rev);}s.start(t,Math.random()*1.5);s.stop(t+dec+0.05);}
+function startRain(){rainSrc=ctx.createBufferSource();rainSrc.buffer=noiseBuf;rainSrc.loop=true;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;rainGain=ctx.createGain();rainGain.gain.value=0.16;rainSrc.connect(hp).connect(lp).connect(rainGain).connect(busG.rain);rainSrc.start();}
+function sched(t){const spb=60/ +$('bpm').value/4;const bar=Math.floor(step/16),s=step%16,key=57+(+$('key').value);
+ const prog=PROG[Math.floor(bar/16)%PROG.length],ch=prog[Math.floor(bar/2)%4],root=key+ch[0],notes=chordNotes(root,ch[1]);
+ if(ON.bass){const pat=[1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,0];if(pat[s])voice('sawtooth',mtof(root-24),t,spb*0.8,busG.bass,{cut:260,fenv:3.2,fdec:0.06,peak:0.34,d:0.08,s:0.4,r:0.05,q:4});}
+ if(ON.pad&&s===0&&bar%2===0){for(const n of notes)for(const det of [-9,9]){voice('sawtooth',mtof(n),t,spb*16*2-0.2,busG.pad,{det,cut:700,peak:0.035,a:1.4,d:1,s:0.9,r:1.6,rev:0.9,q:0.5});}voice('sine',mtof(root-12),t,spb*32-0.2,busG.pad,{cut:400,peak:0.06,a:1,d:1,s:1,r:1.5});}
+ if(ON.arp){const v=Math.floor(bar/8)%4;const seqs=[[0,1,2,3,2,1,0,1],[0,2,1,3,0,2,1,3],[3,2,1,0,1,2,3,2],[0,1,2,3,4,3,2,1]];const pool=[notes[0],notes[1],notes[2],notes[0]+12,notes[1]+12];const idx=seqs[v][(s)%8];const play=(v===1||v===3)?(s%2===0||s%3===0):true;if(play)voice(v===2?'sawtooth':'square',mtof(pool[idx]+12),t,spb*0.6,busG.arp,{cut:1800,fenv:1.6,fdec:0.05,peak:0.05,d:0.06,s:0.2,r:0.08,dly:0.55,rev:0.3});}
+ if(ON.drum){const kpat=HALF?[0]:[0,8];const kpat2=HALF?[0,10]:[0,4,8,12];if((bar%4===3?kpat2:kpat).includes(s))kick(t);if(s===(HALF?8:4)||(!HALF&&s===12))noiseHit(t,'bandpass',1600,0.32,0.22,busG.drum,0.4);if(s%2===1)noiseHit(t,'highpass',7000,s%4===3?0.09:0.05,0.05,busG.drum,0);}
+ if(ON.rain&&Math.random()<0.18)noiseHit(t,'highpass',3000,0.05*Math.random(),0.012,busG.rain,0);
+ if(s===0){const b=+$('bright').value/100;const sweep=0.5+0.5*Math.sin(bar/32*Math.PI*2);filt.frequency.setTargetAtTime(600+ (b*0.7+sweep*0.3)*7000,t,1.5);}
+ step++;}
+function tick(){while(nextT<ctx.currentTime+0.15){sched(nextT);nextT+=60/ +$('bpm').value/4;}const lim=+$('timer').value;if(lim&&ctx.currentTime-startAt>lim*60){stop(true);}}
+function setBright(){if(filt)filt.frequency.setTargetAtTime(600+(+$('bright').value/100)*7000,ctx.currentTime,0.5);}
+async function play(){if(!ctx)init();await ctx.resume();if(!rainSrc)startRain();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.8,ctx.currentTime,0.6);nextT=ctx.currentTime+0.1;startAt=ctx.currentTime;timerId=setInterval(tick,25);playing=true;$('play').textContent='■ 멈춤';$('play').classList.add('on');}
+function stop(fade){if(!ctx)return;master.gain.setTargetAtTime(0.0001,ctx.currentTime,fade?3:0.3);clearInterval(timerId);playing=false;$('play').textContent='▶ 재생';$('play').classList.remove('on');if(rec&&rec.state==='recording')setTimeout(()=>toggleRec(),fade?6000:600);}
+function toggleRec(){if(!ctx){alert('먼저 재생을 눌러 주세요.');return;}if(rec&&rec.state==='recording'){rec.stop();return;}
+ const mt=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));if(!mt){alert('이 브라우저는 녹음을 지원하지 않습니다.');return;}
+ chunks=[];rec=new MediaRecorder(dest.stream,{mimeType:mt,audioBitsPerSecond:192000});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ rec.onstop=()=>{const b=new Blob(chunks,{type:mt});const a=document.createElement('a');a.href=URL.createObjectURL(b);const d=new Date();a.download='midnight-code-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+(mt.includes('mp4')?'.m4a':mt.includes('ogg')?'.ogg':'.webm');a.click();$('rec').textContent='● 녹음';$('rec').classList.remove('on');};
+ rec.start(1000);$('rec').textContent='■ 녹음 끝내고 받기';$('rec').classList.add('on');}
+function setMood(n){mood=n;const m=MOODS[n];$('bpm').value=m.bpm;$('bright').value=m.bright;HALF=m.half;for(const k in m.on)ON[k]=m.on[k];renderUI();setBright();}
+function renderUI(){$('bpmv').textContent=$('bpm').value;$('moods').innerHTML='';for(const n in MOODS){const b=document.createElement('button');b.textContent=n;if(n===mood)b.classList.add('on');b.onclick=()=>setMood(n);$('moods').appendChild(b);}
+ $('layers').innerHTML='';for(const [k,n,d] of LAYERS){const div=document.createElement('div');div.className='layer';div.innerHTML='<button class="'+(ON[k]?'on':'')+'" style="width:100%;padding:8px">'+n+'</button><div class="note">'+d+'</div><input type="range" min="0" max="100" value="'+Math.round(VOL[k]*100)+'">';
+  div.querySelector('button').onclick=()=>{ON[k]=ON[k]?0:1;if(k==='rain'&&rainGain)rainGain.gain.setTargetAtTime(ON.rain?0.16:0.0001,ctx.currentTime,0.5);renderUI();};
+  div.querySelector('input').oninput=e=>{VOL[k]=e.target.value/100;if(busG[k])busG[k].gain.setTargetAtTime(VOL[k],ctx.currentTime,0.1);};$('layers').appendChild(div);}
+ if(rainGain)rainGain.gain.setTargetAtTime(ON.rain?0.16:0.0001,ctx.currentTime,0.5);}
+LAYERS.forEach(([k,,,v])=>VOL[k]=v);
+$('play').onclick=()=>playing?stop():play();$('rec').onclick=toggleRec;$('bpm').oninput=()=>{$('bpmv').textContent=$('bpm').value;};$('bright').oninput=setBright;
+$('share').onclick=async()=>{const url='https://jasonkingdom.com/midnight/',t='미드나잇 코드 생성기 · 100% 코드로 만드는 사이버펑크 집중 음악 (무료)';if(navigator.share){try{await navigator.share({title:t,text:t,url});return;}catch(e){if(e.name==='AbortError')return;}}try{await navigator.clipboard.writeText(t+'\n'+url);alert('링크를 복사했습니다.');}catch(e){prompt('복사하세요',url);}};
+// viz
+const cv=$('viz'),cx=cv.getContext('2d');const CODE=['bass  = saw(root-24).lpf(260).every(16th)','pad   = saw(chord).detune(±9).attack(1.4).reverb()','arp   = square(chord+12).delay(3/16).vary(8bars)','drum  = kick(half) + clap(8) + hat(odd16th)','rain  = noise().highpass(900).lowpass(6500)','sweep = lowpass(600..7600).sin(32bars)'];
+let tt=0;function draw(){requestAnimationFrame(draw);const W=cv.width,H=cv.height;cx.fillStyle='rgba(5,4,12,.35)';cx.fillRect(0,0,W,H);
+ cx.font='22px Consolas,monospace';cx.fillStyle='rgba(22,242,255,.10)';CODE.forEach((l,i)=>cx.fillText(l,20,40+i*48+((tt/2)%48)));tt++;
+ if(!ana)return;const n=ana.frequencyBinCount,d=new Uint8Array(n);ana.getByteFrequencyData(d);const bars=96,bw=W/bars;for(let i=0;i<bars;i++){const v=d[Math.floor(Math.pow(i/bars,1.7)*n*0.6)]/255;const h=v*H*0.9;const g=cx.createLinearGradient(0,H,0,H-h);g.addColorStop(0,'#16f2ff');g.addColorStop(1,'#ff2bd6');cx.fillStyle=g;cx.fillRect(i*bw+2,H-h,bw-4,h);}
+ const w=new Uint8Array(ana.fftSize);ana.getByteTimeDomainData(w);cx.strokeStyle='rgba(243,213,138,.8)';cx.lineWidth=2;cx.beginPath();for(let i=0;i<w.length;i+=4){const x=i/w.length*W,y=H/2+(w[i]-128)/128*H*0.4;i?cx.lineTo(x,y):cx.moveTo(x,y);}cx.stroke();
+ if(playing){const sec=Math.floor(ctx.currentTime-startAt);$('stat').textContent='재생 중 · '+mood+' · '+$('bpm').value+' BPM · '+String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec/60)%60).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+(rec&&rec.state==='recording'?' · ● 녹음 중':'');}}
+draw();
+$('code').textContent=`// 미드나잇 코드 생성기의 핵심 (Web Audio)
+// 1) 16분음표마다 베이스: 톱니파를 낮게 거르고 짧게 튕긴다
+voice('sawtooth', mtof(root - 24), t, step*0.8, {cut:260, fenv:3.2})
+// 2) 두 마디마다 패드: 화음 세 음을 살짝 어긋나게 두 겹, 천천히 켜고 길게 울림
+for (n of chord) for (det of [-9, 9]) voice('sawtooth', mtof(n), t, bars2, {det, attack:1.4, reverb:.9})
+// 3) 아르페지오: 화음 음을 한 옥타브 위에서 차례로, 3/16박 메아리
+voice('square', mtof(pool[seq[s]] + 12), t, step*0.6, {delay:.55})
+// 4) 드럼: 반박자 킥 + 박수 + 하이햇, 킥이 칠 때 베이스·패드를 살짝 눌러 숨 쉬게
+// 5) 빗소리: 잡음을 거르고 가끔 레코드 잡음
+// 변화 규칙: 8마디마다 아르페지오 무늬, 16마디마다 화음 흐름, 32마디 주기로 필터가 열렸다 닫힘`;
+const STR=`setcps(88/60/4)
+stack(
+  note("<a1 f1 c2 g1>").struct("x ~ x x x ~ x x x ~ x x x ~ x ~")
+    .s("sawtooth").lpf(sine.range(300,900).slow(16)).decay(.12).sustain(0).gain(.8),
+  note("<[a3,c4,e4] [f3,a3,c4] [c4,e4,g4] [g3,b3,d4]>")
+    .s("sawtooth").lpf(1100).attack(1).release(2).gain(.25).room(.9),
+  note("<[a4 c5 e5 a5]*4 [f4 a4 c5 f5]*4 [c5 e5 g5 c6]*4 [g4 b4 d5 g5]*4>")
+    .s("square").lpf(2000).decay(.1).sustain(0).gain(.18).delay(.4),
+  s("bd ~ ~ ~ ~ ~ ~ ~ sd ~ ~ ~ ~ ~ ~ ~").bank("RolandTR909").gain(.8),
+  s("~ hh ~ hh ~ hh ~ hh ~ hh ~ hh ~ hh ~ hh").bank("RolandTR909").gain(.3)
+)`;
+$('strudel').textContent=STR;$('copyS').onclick=async()=>{try{await navigator.clipboard.writeText(STR);alert('복사했습니다. strudel.cc에 붙여 넣으세요.');}catch(e){prompt('복사하세요',STR);}};
+setMood('늦은 밤 코딩');
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
