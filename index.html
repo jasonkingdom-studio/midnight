@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(location.protocol==="http:"&&!/^(localhost|127\.)/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
 <title>미드나잇 코드 생성기 · 사이버펑크 집중 음악</title>
-<meta name="description" content="설치 없이 브라우저에서 끝없이 흐르는 사이버펑크·다크 신스웨이브 집중 음악. 100% 코드로 만든 소리, 무료.">
+<meta name="description" content="설치 없이 브라우저에서 끝없이 흐르는 사이버펑크·다크 신스웨이브 집중 음악. 코드로 만든 다섯 겹 + 키메라 물리 계산 목소리 합창, 무료.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://jasonkingdom.com/midnight/"><meta property="og:title" content="미드나잇 코드 생성기 · 사이버펑크 집중 음악 (무료)"><meta property="og:description" content="AI 작곡기 없이 100% 코드로 만드는 끝없는 코딩·공부·작업 음악. 분위기와 빠르기를 바꾸고 녹음해서 받을 수 있습니다."><meta property="og:image" content="https://jasonkingdom.com/midnight/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07060f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -38,17 +38,24 @@ a{color:var(--c1)}
 <div><label>밝기(필터)</label><input id="bright" type="range" min="0" max="100" value="45"></div>
 <div><label>끝나는 시간</label><select id="timer"><option value="0">끝없이</option><option value="30">30분</option><option value="60">1시간</option><option value="180">3시간</option></select></div>
 </div></div>
-<div class="card"><h2>사이버펑크 5겹 레시피</h2><div class="layers" id="layers"></div>
-<p class="note">겹을 하나씩 켜고 끄면서 들어 보세요. 8마디마다 아르페지오가, 16마디마다 화음 흐름이 조금씩 바뀌어 오래 들어도 덜 지루합니다.</p></div>
+<div class="card"><h2>사이버펑크 5겹 레시피 + ⑥ 키메라 합창</h2><div class="layers" id="layers"></div>
+<p class="note">겹을 하나씩 켜고 끄면서 들어 보세요. 8마디마다 아르페지오가, 16마디마다 화음 흐름이 조금씩 바뀌어 오래 들어도 덜 지루합니다. <b style="color:var(--c3)">⑥ 키메라 합창</b>은 녹음한 목소리도 음악 AI도 아닌, 오픈소스 <a href="https://github.com/jamesondh/chimera-vocal-synth" target="_blank" rel="noopener">키메라(Chimera)</a>가 사람의 폐·성대·혀·입술 사이 공기 흐름을 물리 계산해 만든 목소리입니다. 앱이 그 목소리 음을 지금 화음에 맞춰 높낮이를 바꿔, 높은 여자 두 성부와 낮은 남자 한 성부로 부릅니다. 「네온 성가대」 분위기를 눌러 보세요.</p></div>
 <div class="card"><h2>코드 보기 (이 앱의 핵심)</h2><pre id="code"></pre>
 <h2 style="margin-top:14px">초급: 스트루델에 붙여 넣기</h2><p class="note"><a href="https://strudel.cc" target="_blank" rel="noopener">strudel.cc</a>를 열고 아래 코드를 붙여 넣은 뒤 Ctrl+Enter(휴대폰은 ▶)를 누르면 바로 연주됩니다.</p><pre id="strudel"></pre><div class="big"><button id="copyS">스트루델 코드 복사</button></div></div>
-<div class="card note">소리는 샘플이나 AI 작곡기 없이 브라우저의 소리 함수(Web Audio)로 그 자리에서 만들어집니다. 녹음 파일은 webm 형식으로 받아집니다. 만든 곳: JASON KINGDOM · 좌충우돌 할배의 AI 생존기 「공부합시다」. <a href="https://jasonkingdom.com/manse/">무료 만세력 앱도 보기</a></div>
+<div class="card note">①~⑤는 샘플이나 AI 작곡기 없이 브라우저의 소리 함수(Web Audio)로 그 자리에서 만들어지고, ⑥은 키메라(MIT 오픈소스)로 계산한 목소리 음 13개를 씁니다. 녹음 파일은 webm 형식으로 받아집니다. 만든 곳: JASON KINGDOM · 좌충우돌 할배의 AI 생존기 「공부합시다」. <a href="https://jasonkingdom.com/manse/">무료 만세력 앱도 보기</a></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const LAYERS=[['bass','① 베이스','16분음표 톱니파',0.9],['pad','② 패드','어두운 화음 구름',0.8],['arp','③ 아르페지오','네온 반짝이',0.7],['drum','④ 드럼','잔잔한 킥·박수·하이햇',0.75],['rain','⑤ 빗소리','빗소리·레코드 잡음',0.6]];
-const MOODS={'딥 포커스':{bpm:80,on:{bass:1,pad:1,arp:1,drum:0,rain:1},bright:35,half:true},'네온 해커':{bpm:100,on:{bass:1,pad:1,arp:1,drum:1,rain:0},bright:60,half:false},'다크 앰비언트':{bpm:70,on:{bass:0,pad:1,arp:0,drum:0,rain:1},bright:25,half:true},'늦은 밤 코딩':{bpm:88,on:{bass:1,pad:1,arp:1,drum:1,rain:1},bright:45,half:true}};
-const ON={bass:1,pad:1,arp:1,drum:1,rain:1},VOL={};let HALF=true,mood='늦은 밤 코딩';
+const LAYERS=[['bass','① 베이스','16분음표 톱니파',0.9],['pad','② 패드','어두운 화음 구름',0.8],['arp','③ 아르페지오','네온 반짝이',0.7],['drum','④ 드럼','잔잔한 킥·박수·하이햇',0.75],['rain','⑤ 빗소리','빗소리·레코드 잡음',0.6],['voice','⑥ 키메라 합창','물리 계산 목소리 3성부',0.8]];
+const MOODS={'딥 포커스':{bpm:80,on:{bass:1,pad:1,arp:1,drum:0,rain:1,voice:0},bright:35,half:true},'네온 해커':{bpm:100,on:{bass:1,pad:1,arp:1,drum:1,rain:0,voice:0},bright:60,half:false},'다크 앰비언트':{bpm:70,on:{bass:0,pad:1,arp:0,drum:0,rain:1,voice:1},bright:25,half:true},'늦은 밤 코딩':{bpm:88,on:{bass:1,pad:1,arp:1,drum:1,rain:1,voice:0},bright:45,half:true},'네온 성가대':{bpm:76,on:{bass:1,pad:1,arp:1,drum:1,rain:1,voice:1},bright:40,half:true}};
+const ON={bass:1,pad:1,arp:1,drum:1,rain:1,voice:0},VOL={};
+// ⑥ 키메라 합창: 오픈소스 키메라(Chimera)가 폐·성대·입의 공기 흐름을 물리 계산해 만든 목소리 음(여자 "아" 7개, 남자 "오" 6개)
+const VS={f:[64,67,70,73,76,79,82],m:[45,48,51,54,57,60]},VBUF={};let vLoad=null;
+function loadVoices(){if(vLoad)return vLoad;vLoad=Promise.all(['f','m'].flatMap(t=>VS[t].map(async m=>{try{const r=await fetch('voice/'+t+m+'.mp3');const a=await r.arrayBuffer();VBUF[t+m]=await new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no));}catch(e){}})));return vLoad;}
+function sing(t,midi,len,tag,peak){let best=null,bd=99;for(const m of VS[tag]){const d=Math.abs(midi-m);if(d<bd&&VBUF[tag+m]){bd=d;best=m;}}if(best===null)return;
+ const s=ctx.createBufferSource();s.buffer=VBUF[tag+best];s.playbackRate.value=Math.pow(2,(midi-best)/12);const g=ctx.createGain();const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=tag==='m'?110:220;
+ s.connect(f).connect(g).connect(busG.voice);const rs=ctx.createGain();rs.gain.value=0.9;g.connect(rs).connect(rev);const ds=ctx.createGain();ds.gain.value=0.15;g.connect(ds).connect(del);
+ const L=Math.min(len,s.buffer.duration/s.playbackRate.value-0.1);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+0.9);g.gain.setValueAtTime(peak,t+Math.max(1,L-1.4));g.gain.linearRampToValueAtTime(0.0001,t+L);s.start(t);s.stop(t+L+0.05);}let HALF=true,mood='늦은 밤 코딩';
 const PROG=[[[0,'m'],[-4,''],[3,''],[-2,'']],[[0,'m'],[5,'m'],[-4,''],[-5,'']],[[0,'m'],[-4,''],[-9,'m'],[-2,'']]];
 let ctx,master,filt,comp,rev,del,ana,dest,noiseBuf,rainSrc,rainGain,crackleT,step=0,nextT=0,timerId,playing=false,startAt=0,rec,chunks=[];const busG={};
 function mtof(m){return 440*Math.pow(2,(m-69)/12);}
@@ -66,13 +73,14 @@ function init(){ctx=new (window.AudioContext||window.webkitAudioContext)();
 function env(g,t,a,peak,d,s,r,len){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setTargetAtTime(peak*s,t+a,d);g.gain.setTargetAtTime(0.0001,t+len,r);}
 function voice(type,freq,t,len,bus,o){const os=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();os.type=type;os.frequency.value=freq;if(o.det)os.detune.value=o.det;f.type='lowpass';f.frequency.setValueAtTime(o.cut,t);if(o.fenv){f.frequency.linearRampToValueAtTime(o.cut*o.fenv,t+0.01);f.frequency.setTargetAtTime(o.cut,t+0.01,o.fdec||0.08);}f.Q.value=o.q||1;os.connect(f).connect(g).connect(bus);if(o.rev){const s=ctx.createGain();s.gain.value=o.rev;g.connect(s);s.connect(rev);}if(o.dly){const s=ctx.createGain();s.gain.value=o.dly;g.connect(s);s.connect(del);}env(g,t,o.a||0.005,o.peak,o.d||0.1,o.s??0.5,o.r||0.1,len);os.start(t);os.stop(t+len+(o.r||0.1)*6+0.1);}
 function kick(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+0.12);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.45);o.connect(g).connect(busG.drum);o.start(t);o.stop(t+0.5);
- for(const k of ['bass','pad']){const p=busG[k].gain;p.cancelScheduledValues(t);p.setValueAtTime(VOL[k]*0.45,t);p.linearRampToValueAtTime(VOL[k],t+0.28);}}
+ for(const k of ['bass','pad','voice']){const p=busG[k].gain;p.cancelScheduledValues(t);p.setValueAtTime(VOL[k]*0.45,t);p.linearRampToValueAtTime(VOL[k],t+0.28);}}
 function noiseHit(t,type,freq,peak,dec,bus,revAmt){const s=ctx.createBufferSource();s.buffer=noiseBuf;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=0.8;const g=ctx.createGain();g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(0.001,t+dec);s.connect(f).connect(g).connect(bus);if(revAmt){const r=ctx.createGain();r.gain.value=revAmt;g.connect(r).connect(rev);}s.start(t,Math.random()*1.5);s.stop(t+dec+0.05);}
 function startRain(){rainSrc=ctx.createBufferSource();rainSrc.buffer=noiseBuf;rainSrc.loop=true;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;rainGain=ctx.createGain();rainGain.gain.value=0.16;rainSrc.connect(hp).connect(lp).connect(rainGain).connect(busG.rain);rainSrc.start();}
 function sched(t){const spb=60/ +$('bpm').value/4;const bar=Math.floor(step/16),s=step%16,key=57+(+$('key').value);
  const prog=PROG[Math.floor(bar/16)%PROG.length],ch=prog[Math.floor(bar/2)%4],root=key+ch[0],notes=chordNotes(root,ch[1]);
  if(ON.bass){const pat=[1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,0];if(pat[s])voice('sawtooth',mtof(root-24),t,spb*0.8,busG.bass,{cut:260,fenv:3.2,fdec:0.06,peak:0.34,d:0.08,s:0.4,r:0.05,q:4});}
  if(ON.pad&&s===0&&bar%2===0){for(const n of notes)for(const det of [-9,9]){voice('sawtooth',mtof(n),t,spb*16*2-0.2,busG.pad,{det,cut:700,peak:0.035,a:1.4,d:1,s:0.9,r:1.6,rev:0.9,q:0.5});}voice('sine',mtof(root-12),t,spb*32-0.2,busG.pad,{cut:400,peak:0.06,a:1,d:1,s:1,r:1.5});}
+ if(ON.voice&&s===0&&bar%2===0){const L=spb*32;sing(t,notes[1]+12,L,'f',0.22);sing(t,notes[2]+12,L,'f',0.16);sing(t,root-12,L,'m',0.24);}
  if(ON.arp){const v=Math.floor(bar/8)%4;const seqs=[[0,1,2,3,2,1,0,1],[0,2,1,3,0,2,1,3],[3,2,1,0,1,2,3,2],[0,1,2,3,4,3,2,1]];const pool=[notes[0],notes[1],notes[2],notes[0]+12,notes[1]+12];const idx=seqs[v][(s)%8];const play=(v===1||v===3)?(s%2===0||s%3===0):true;if(play)voice(v===2?'sawtooth':'square',mtof(pool[idx]+12),t,spb*0.6,busG.arp,{cut:1800,fenv:1.6,fdec:0.05,peak:0.05,d:0.06,s:0.2,r:0.08,dly:0.55,rev:0.3});}
  if(ON.drum){const kpat=HALF?[0]:[0,8];const kpat2=HALF?[0,10]:[0,4,8,12];if((bar%4===3?kpat2:kpat).includes(s))kick(t);if(s===(HALF?8:4)||(!HALF&&s===12))noiseHit(t,'bandpass',1600,0.32,0.22,busG.drum,0.4);if(s%2===1)noiseHit(t,'highpass',7000,s%4===3?0.09:0.05,0.05,busG.drum,0);}
  if(ON.rain&&Math.random()<0.18)noiseHit(t,'highpass',3000,0.05*Math.random(),0.012,busG.rain,0);
@@ -80,7 +88,7 @@ function sched(t){const spb=60/ +$('bpm').value/4;const bar=Math.floor(step/16),
  step++;}
 function tick(){while(nextT<ctx.currentTime+0.15){sched(nextT);nextT+=60/ +$('bpm').value/4;}const lim=+$('timer').value;if(lim&&ctx.currentTime-startAt>lim*60){stop(true);}}
 function setBright(){if(filt)filt.frequency.setTargetAtTime(600+(+$('bright').value/100)*7000,ctx.currentTime,0.5);}
-async function play(){if(!ctx)init();await ctx.resume();if(!rainSrc)startRain();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.8,ctx.currentTime,0.6);nextT=ctx.currentTime+0.1;startAt=ctx.currentTime;timerId=setInterval(tick,25);playing=true;$('play').textContent='■ 멈춤';$('play').classList.add('on');}
+async function play(){if(!ctx)init();await ctx.resume();loadVoices();if(!rainSrc)startRain();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.8,ctx.currentTime,0.6);nextT=ctx.currentTime+0.1;startAt=ctx.currentTime;timerId=setInterval(tick,25);playing=true;$('play').textContent='■ 멈춤';$('play').classList.add('on');}
 function stop(fade){if(!ctx)return;master.gain.setTargetAtTime(0.0001,ctx.currentTime,fade?3:0.3);clearInterval(timerId);playing=false;$('play').textContent='▶ 재생';$('play').classList.remove('on');if(rec&&rec.state==='recording')setTimeout(()=>toggleRec(),fade?6000:600);}
 function toggleRec(){if(!ctx){alert('먼저 재생을 눌러 주세요.');return;}if(rec&&rec.state==='recording'){rec.stop();return;}
  const mt=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));if(!mt){alert('이 브라우저는 녹음을 지원하지 않습니다.');return;}
@@ -97,7 +105,7 @@ LAYERS.forEach(([k,,,v])=>VOL[k]=v);
 $('play').onclick=()=>playing?stop():play();$('rec').onclick=toggleRec;$('bpm').oninput=()=>{$('bpmv').textContent=$('bpm').value;};$('bright').oninput=setBright;
 $('share').onclick=async()=>{const url='https://jasonkingdom.com/midnight/',t='미드나잇 코드 생성기 · 100% 코드로 만드는 사이버펑크 집중 음악 (무료)';if(navigator.share){try{await navigator.share({title:t,text:t,url});return;}catch(e){if(e.name==='AbortError')return;}}try{await navigator.clipboard.writeText(t+'\n'+url);alert('링크를 복사했습니다.');}catch(e){prompt('복사하세요',url);}};
 // viz
-const cv=$('viz'),cx=cv.getContext('2d');const CODE=['bass  = saw(root-24).lpf(260).every(16th)','pad   = saw(chord).detune(±9).attack(1.4).reverb()','arp   = square(chord+12).delay(3/16).vary(8bars)','drum  = kick(half) + clap(8) + hat(odd16th)','rain  = noise().highpass(900).lowpass(6500)','sweep = lowpass(600..7600).sin(32bars)'];
+const cv=$('viz'),cx=cv.getContext('2d');const CODE=['bass  = saw(root-24).lpf(260).every(16th)','pad   = saw(chord).detune(±9).attack(1.4).reverb()','arp   = square(chord+12).delay(3/16).vary(8bars)','drum  = kick(half) + clap(8) + hat(odd16th)','rain  = noise().highpass(900).lowpass(6500)','sweep = lowpass(600..7600).sin(32bars)','choir = chimera(lungs→folds→tract).sing(chord)'];
 let tt=0;function draw(){requestAnimationFrame(draw);const W=cv.width,H=cv.height;cx.fillStyle='rgba(5,4,12,.35)';cx.fillRect(0,0,W,H);
  cx.font='22px Consolas,monospace';cx.fillStyle='rgba(22,242,255,.10)';CODE.forEach((l,i)=>cx.fillText(l,20,40+i*48+((tt/2)%48)));tt++;
  if(!ana)return;const n=ana.frequencyBinCount,d=new Uint8Array(n);ana.getByteFrequencyData(d);const bars=96,bw=W/bars;for(let i=0;i<bars;i++){const v=d[Math.floor(Math.pow(i/bars,1.7)*n*0.6)]/255;const h=v*H*0.9;const g=cx.createLinearGradient(0,H,0,H-h);g.addColorStop(0,'#16f2ff');g.addColorStop(1,'#ff2bd6');cx.fillStyle=g;cx.fillRect(i*bw+2,H-h,bw-4,h);}
@@ -113,6 +121,8 @@ for (n of chord) for (det of [-9, 9]) voice('sawtooth', mtof(n), t, bars2, {det,
 voice('square', mtof(pool[seq[s]] + 12), t, step*0.6, {delay:.55})
 // 4) 드럼: 반박자 킥 + 박수 + 하이햇, 킥이 칠 때 베이스·패드를 살짝 눌러 숨 쉬게
 // 5) 빗소리: 잡음을 거르고 가끔 레코드 잡음
+// 6) 키메라 합창: 물리 계산 목소리 음을 화음에 맞춰 playbackRate로 높낮이를 바꿔 3성부로 (2마디마다)
+sing(t, chord[1] + 12, bars2, 'female'); sing(t, chord[2] + 12, bars2, 'female'); sing(t, root - 12, bars2, 'male')
 // 변화 규칙: 8마디마다 아르페지오 무늬, 16마디마다 화음 흐름, 32마디 주기로 필터가 열렸다 닫힘`;
 const STR=`setcps(88/60/4)
 stack(
